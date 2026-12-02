@@ -1,0 +1,243 @@
+<div class="flex min-h-dvh w-full bg-[#0f1115] text-[#f4f6f8]">
+  <!-- Sidebar Desktop (fiel ao Figma Web · 232px) -->
+  <aside
+    class="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col justify-between border-r border-[#2a3038] bg-[#12151a] px-[20px] pb-[24px] pt-[32px] lg:flex"
+    aria-label="Navegação principal"
+  >
+    <div class="flex flex-col gap-[40px]">
+      <!-- Marca FuelCalc -->
+      <a routerLink="/calculadora" class="flex items-center gap-[10px] no-underline">
+        <div
+          class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[10px] bg-[#10b981]"
+        >
+          <img
+            src="icons/fuel.svg"
+            alt=""
+            width="20"
+            height="20"
+            class="h-[20px] w-[20px] shrink-0 block"
+          />
+        </div>
+        <span class="text-[22px] font-bold leading-[1.4] tracking-tight text-[#f4f6f8]">
+          FuelCalc
+        </span>
+      </a>
+
+      <!-- Menu principal -->
+      <nav class="flex flex-col gap-[8px]">
+        <span class="px-[4px] text-[10px] font-semibold tracking-wider text-[#9aa4b2]">
+          SEU PAINEL
+        </span>
+
+        <a
+          routerLink="/calculadora"
+          class="flex items-center gap-[12px] rounded-[10px] p-[14px] text-[13px] leading-[1.4] transition-colors"
+          [class]="
+            activeSection() === 'calculadora'
+              ? 'bg-[#102c25] font-semibold text-[#73ddb7]'
+              : 'font-medium text-[#9aa4b2] hover:bg-[#181b20] hover:text-[#f4f6f8]'
+          "
+        >
+          <img
+            [src]="
+              activeSection() === 'calculadora' ? 'icons/calc-active.svg' : 'icons/calc-muted.svg'
+            "
+            alt=""
+            width="20"
+            height="20"
+            class="h-[20px] w-[20px] shrink-0 block"
+          />
+          <span>Calculadora</span>
+        </a>
+
+        <a
+          routerLink="/veiculos"
+          class="flex items-center gap-[12px] rounded-[10px] p-[14px] text-[13px] leading-[1.4] transition-colors"
+          [class]="
+            activeSection() === 'veiculos'
+              ? 'bg-[#102c25] font-semibold text-[#73ddb7]'
+              : 'font-medium text-[#9aa4b2] hover:bg-[#181b20] hover:text-[#f4f6f8]'
+          "
+        >
+          <img
+            [src]="activeSection() === 'veiculos' ? 'icons/car-active.svg' : 'icons/car-muted.svg'"
+            alt=""
+            width="20"
+            height="20"
+            class="h-[20px] w-[20px] shrink-0 block"
+          />
+          <span>Veículos</span>
+        </a>
+
+        <a
+          routerLink="/historico"
+          class="flex items-center gap-[12px] rounded-[10px] p-[14px] text-[13px] leading-[1.4] transition-colors"
+          [class]="
+            activeSection() === 'historico'
+              ? 'bg-[#102c25] font-semibold text-[#73ddb7]'
+              : 'font-medium text-[#9aa4b2] hover:bg-[#181b20] hover:text-[#f4f6f8]'
+          "
+        >
+          <img
+            [src]="
+              activeSection() === 'historico'
+                ? 'icons/history-active.svg'
+                : 'icons/history-muted.svg'
+            "
+            alt=""
+            width="20"
+            height="20"
+            class="h-[20px] w-[20px] shrink-0 block"
+          />
+          <span>Histórico</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Assinatura do produto -->
+    <div class="flex flex-col gap-[12px] rounded-[12px] bg-[#181b20] p-[14px]">
+      <img
+        src="icons/road-accent.svg"
+        alt=""
+        width="24"
+        height="24"
+        class="h-[24px] w-[24px] shrink-0 block"
+      />
+      <div class="text-[15px] font-medium leading-[1.4] text-[#f4f6f8]">
+        <p class="m-0">Mais controle.</p>
+        <p class="m-0">Menos surpresas.</p>
+      </div>
+      <p class="m-0 text-[10px] font-normal leading-[1.4] text-[#9aa4b2]">
+        FuelCalc · Gestão de combustível
+      </p>
+    </div>
+  </aside>
+
+  <!-- Área principal -->
+  <div class="flex min-w-0 flex-1 flex-col">
+    <!-- Cabeçalho Mobile (Marca FuelCalc + BETA) -->
+    <header
+      class="sticky top-0 z-20 flex items-center justify-between gap-[10px] bg-[#0f1115]/95 px-[24px] py-[18px] backdrop-blur-md lg:hidden"
+    >
+      <a routerLink="/calculadora" class="flex items-center gap-[10px] no-underline">
+        <div
+          class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[10px] bg-[#10b981]"
+        >
+          <img
+            src="icons/fuel.svg"
+            alt=""
+            width="20"
+            height="20"
+            class="h-[20px] w-[20px] shrink-0 block"
+          />
+        </div>
+        <span class="text-[22px] font-bold leading-[1.4] tracking-tight text-[#f4f6f8]">
+          FuelCalc
+        </span>
+      </a>
+      <span
+        class="rounded-[6px] bg-[#102c25] px-[8px] py-[4px] text-[10px] font-semibold leading-[1.4] text-[#73ddb7]"
+      >
+        BETA
+      </span>
+    </header>
+
+    <!-- Conteúdo da rota ativa -->
+    <main
+      class="mx-auto flex w-full max-w-[540px] flex-1 flex-col px-[24px] pb-[108px] pt-[6px] lg:max-w-[1208px] lg:px-[40px] lg:pb-[48px] lg:pt-[32px]"
+    >
+      <!-- Barra superior Desktop (breadcrumb + período) -->
+      <div class="mb-[32px] hidden items-center justify-between gap-[10px] lg:flex">
+        <p class="m-0 text-[12px] font-normal text-[#9aa4b2]">
+          Seu painel &nbsp;/&nbsp; {{ breadcrumbLabel() }}
+        </p>
+        <div class="flex items-center gap-[8px]">
+          <img
+            src="icons/calendar.svg"
+            alt=""
+            width="16"
+            height="16"
+            class="h-[16px] w-[16px] shrink-0 block"
+          />
+          <span class="text-[12px] font-normal text-[#9aa4b2]">{{ currentPeriodLabel }}</span>
+        </div>
+      </div>
+
+      <router-outlet />
+    </main>
+
+    <!-- Navegação Inferior Mobile (Bottom Navigation fiel ao Figma) -->
+    <nav
+      class="fixed bottom-0 left-0 right-0 z-30 border-t border-[#2a3038] bg-[#0f1115]/95 px-[18px] pb-[max(12px,env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-md lg:hidden"
+      aria-label="Navegação inferior"
+    >
+      <div class="mx-auto grid max-w-[480px] grid-cols-3 gap-[4px]">
+        <a
+          routerLink="/calculadora"
+          class="flex flex-col items-center gap-[5px] rounded-[12px] p-[8px] text-[10px] leading-[1.4] transition-colors"
+          [class]="
+            activeSection() === 'calculadora'
+              ? 'bg-[#102c25] font-semibold text-[#73ddb7]'
+              : 'font-medium text-[#9aa4b2] hover:text-[#f4f6f8]'
+          "
+        >
+          <img
+            [src]="
+              activeSection() === 'calculadora' ? 'icons/calc-active.svg' : 'icons/calc-muted.svg'
+            "
+            alt=""
+            width="21"
+            height="21"
+            class="h-[21px] w-[21px] shrink-0 block"
+          />
+          <span>Calculadora</span>
+        </a>
+
+        <a
+          routerLink="/veiculos"
+          class="flex flex-col items-center gap-[5px] rounded-[12px] p-[8px] text-[10px] leading-[1.4] transition-colors"
+          [class]="
+            activeSection() === 'veiculos'
+              ? 'bg-[#102c25] font-semibold text-[#73ddb7]'
+              : 'font-medium text-[#9aa4b2] hover:text-[#f4f6f8]'
+          "
+        >
+          <img
+            [src]="activeSection() === 'veiculos' ? 'icons/car-active.svg' : 'icons/car-muted.svg'"
+            alt=""
+            width="21"
+            height="21"
+            class="h-[21px] w-[21px] shrink-0 block"
+          />
+          <span>Veículos</span>
+        </a>
+
+        <a
+          routerLink="/historico"
+          class="flex flex-col items-center gap-[5px] rounded-[12px] p-[8px] text-[10px] leading-[1.4] transition-colors"
+          [class]="
+            activeSection() === 'historico'
+              ? 'bg-[#102c25] font-semibold text-[#73ddb7]'
+              : 'font-medium text-[#9aa4b2] hover:text-[#f4f6f8]'
+          "
+        >
+          <img
+            [src]="
+              activeSection() === 'historico'
+                ? 'icons/history-active.svg'
+                : 'icons/history-muted.svg'
+            "
+            alt=""
+            width="21"
+            height="21"
+            class="h-[21px] w-[21px] shrink-0 block"
+          />
+          <span>Histórico</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Notificações Toast -->
+  <app-toast-container />
+</div>
